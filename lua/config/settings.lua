@@ -54,5 +54,7 @@ vim.opt.backup = false             -- Ne pas créer de fichiers de sauvegarde
 vim.opt.wildmenu = true
 vim.opt.wildignore = "*.o,*.obj,.git,node_modules,dist,build"
 
--- Clipboard integration (access system clipboard)
-vim.opt.clipboard = "unnamedplus"
+-- Le terminal du Mac gère le presse-papiers pendant les sessions SSH.
+local termfeatures = vim.g.termfeatures or {}
+termfeatures.osc52 = false
+vim.g.termfeatures = termfeatures

@@ -264,7 +264,11 @@ K           - Afficher la documentation (hover)
 <leader>tv  - Terminal vertical (right)
 <leader>tn  - Node.js REPL
 ```
-*Dans le terminal: type mode normal (`:`) puis `exit` ou `<C-d>` pour quitter*
+Dans le terminal flottant, sélectionne la sortie à la souris et fais `⌘C` pour la copier sur le Mac.
+`⌘V` colle dans le shell. Dans un fichier Neovim, passe en insertion avec `i`, puis fais `⌘V`.
+Pour copier du terminal vers un fichier dans le même Neovim, fais `Échap`, sélectionne avec `v` ou `V`, puis fais `y`.
+Masque le terminal avec `Ctrl+\` et colle avec `p`.
+Pour quitter le shell, tape `exit` ou `Ctrl+D` dans le terminal.
 
 ### 🛠️ **Mason & Conform** (LSP & Formatters)
 ```vim

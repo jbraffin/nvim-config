@@ -7,6 +7,23 @@ return {
     "akinsho/toggleterm.nvim",
     version = "*",
     config = function()
+      local terminals = require("toggleterm.terminal")
+      local previous_mouse
+
+      local function update_mouse()
+        local term = terminals.get(vim.b.toggle_number)
+        if term and term:is_focused() and term:is_float() then
+          if previous_mouse == nil then
+            -- Le terminal hôte peut sélectionner la sortie et la copier.
+            previous_mouse = vim.o.mouse
+            vim.o.mouse = ""
+          end
+        elseif previous_mouse ~= nil then
+          vim.o.mouse = previous_mouse
+          previous_mouse = nil
+        end
+      end
+
       require("toggleterm").setup({
         -- Taille du terminal
         size = 20,
@@ -22,6 +39,12 @@ return {
         close_on_exit = true,
         shell = vim.o.shell,
         autochdir = false,
+        on_open = update_mouse,
+      })
+
+      vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter" }, {
+        group = vim.api.nvim_create_augroup("ToggleTermMouse", { clear = true }),
+        callback = update_mouse,
       })
 
       -- Keymaps pratiques
@@ -40,7 +63,7 @@ return {
       vim.keymap.set("n", "<leader>tv", "<cmd>ToggleTerm direction=vertical size=80<CR>", opts)
 
       -- Fonction pour lancer des commandes dans le terminal
-      local Terminal = require("toggleterm.terminal").Terminal
+      local Terminal = terminals.Terminal
 
       -- Terminal nodejs/npm
       local node_toggle = Terminal:new({
