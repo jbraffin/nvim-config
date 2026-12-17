@@ -53,8 +53,13 @@ return {
       -- Escape pour sortir du mode terminal (revenir en mode command)
       vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], opts)
 
-      -- Terminal flottant
-      vim.keymap.set("n", "<leader>tf", "<cmd>ToggleTerm direction=float<CR>", opts)
+      -- Terminal flottant, avec préfixe numérique optionnel
+      vim.keymap.set("n", "<leader>tf", function()
+        local count = vim.v.count > 0 and tostring(vim.v.count) or ""
+        vim.cmd(count .. "ToggleTerm direction=float")
+      end, opts)
+
+      vim.keymap.set("n", "<leader>ts", "<cmd>TermSelect<CR>", opts)
 
       -- Terminal horizontal en bas
       vim.keymap.set("n", "<leader>th", "<cmd>ToggleTerm direction=horizontal size=15<CR>", opts)
